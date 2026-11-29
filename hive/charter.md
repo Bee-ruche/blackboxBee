@@ -54,7 +54,9 @@ for word:
   `parse`'s): `lex`, `parse`, `run`;
 - rung 6, each with its task in `hive/backlog.jsonl`, none waiting for another: `cells`, `sheet`, `table`;
 - rung 7, four small pieces of rung 6's spreadsheet, each with its task in `hive/backlog.jsonl`, none waiting for
-  another: `cellref`, `intval`, `figure`, `arith`.
+  another: `cellref`, `intval`, `figure`, `arith`;
+- rung 8, two pieces of rung 5's language and six small tools, each with its task in `hive/backlog.jsonl`, none
+  waiting for another: `colname`, `check16`, `varint`, `order`, `pexpr`, `eval`, `fields`, `wrap`.
 
 The judge also checks `match` (rung 4) and its fallback `match_a`, which are **staged**: no task names them, and the
 cutter writes none, until the project's maintainer adds `match` to the list above (no stall of `match` can arise
@@ -74,11 +76,12 @@ must also be listed above.
 ## The ladder
 
 The project grows by **rungs**: batches of new functions of the black box, each harder than the last (but rung 7,
-small pieces of rung 6 for workers new to the project), added by the project's maintainer in one commit (a new binary,
-the manifest's entries, a stub file per unit, `units/UNITS.md`, this charter and the backlog). The cutter never adds a
-rung. A rung's ids go by hundreds: from rung 2 on, rung N's tasks are `blackbox-0N01` to `-0N49` (N on two digits:
-`blackbox-0201`, `blackbox-0301`; rung 1's are `blackbox-0001` to `-0008`), a task cut again taking the next free one;
-its fallbacks have fixed ids from `-0N51`:
+small pieces of rung 6 for workers new to the project, and rung 8, pieces of rung 5 and small tools of every size),
+added by the project's maintainer in one commit (a new binary, the manifest's entries, a stub file per unit,
+`units/UNITS.md`, this charter and the backlog). The cutter never adds a rung. A rung's ids go by hundreds: from
+rung 2 on, rung N's tasks are `blackbox-0N01` to `-0N49` (N on two digits: `blackbox-0201`, `blackbox-0301`; rung 1's
+are `blackbox-0001` to `-0008`), a task cut again taking the next free one; its fallbacks have fixed ids from
+`-0N51`:
 
 | Rung | Fallback (for) and its fixed id |
 | --- | --- |

@@ -355,6 +355,70 @@
       "case_bytes": 12,
       "answer_bytes": 4096,
       "refuses": true
+    },
+    "colname": {
+      "files": ["units/colname.c"],
+      "blank": ["bee/reference/blank.c"],
+      "cases": 4000,
+      "case_bytes": 8,
+      "answer_bytes": 4096,
+      "refuses": true
+    },
+    "check16": {
+      "files": ["units/check16.c"],
+      "blank": ["bee/reference/blank.c"],
+      "cases": 4000,
+      "case_bytes": 64,
+      "answer_bytes": 4096,
+      "refuses": false
+    },
+    "varint": {
+      "files": ["units/varint.c"],
+      "blank": ["bee/reference/blank.c"],
+      "cases": 4000,
+      "case_bytes": 40,
+      "answer_bytes": 4096,
+      "refuses": true
+    },
+    "order": {
+      "files": ["units/order.c"],
+      "blank": ["bee/reference/blank.c"],
+      "cases": 4000,
+      "case_bytes": 64,
+      "answer_bytes": 4096,
+      "refuses": true
+    },
+    "pexpr": {
+      "files": ["units/pexpr.c"],
+      "blank": ["bee/reference/blank.c"],
+      "cases": 4000,
+      "case_bytes": 300,
+      "answer_bytes": 4096,
+      "refuses": true
+    },
+    "eval": {
+      "files": ["units/eval.c"],
+      "blank": ["bee/reference/blank.c"],
+      "cases": 4000,
+      "case_bytes": 300,
+      "answer_bytes": 4096,
+      "refuses": true
+    },
+    "fields": {
+      "files": ["units/fields.c"],
+      "blank": ["bee/reference/blank.c"],
+      "cases": 4000,
+      "case_bytes": 120,
+      "answer_bytes": 4096,
+      "refuses": true
+    },
+    "wrap": {
+      "files": ["units/wrap.c"],
+      "blank": ["bee/reference/blank.c"],
+      "cases": 4000,
+      "case_bytes": 200,
+      "answer_bytes": 4096,
+      "refuses": true
     }
   },
   "variants": 3,

@@ -70,6 +70,11 @@ judge refuses a unit that fails any of them:
    | | | | `table` | 19,940 |
    | | | | `cellref`, `intval` | 4,096 |
    | | | | `figure`, `arith` | 4,096 |
+   | | | | `colname`, `check16`, `varint`, `order` | 4,096 |
+   | | | | `pexpr` | 17,732 |
+   | | | | `eval` | 18,192 |
+   | | | | `fields` | 4,096 |
+   | | | | `wrap` | 4,332 |
 
    Each cap is four times the module of an honest unit written for the project, and never under 4 KiB. Comments,
    names and the layout of the source cost nothing: the cap is on the module the compiler makes.
@@ -138,6 +143,14 @@ Carrying the black box's bytes, or an emulator of its processor, is not a reimpl
 | `intval` | `blackbox intval` | an integer's text read to a binary form, as `table` reads a value | up to 24 bytes |
 | `figure` | `blackbox figure` | an integer written out as a text, as `table` writes a number | up to 8 bytes |
 | `arith` | `blackbox arith` | one of the spreadsheet's operators applied to two values, as `sheet` computes it | up to 12 bytes |
+| `colname` | `blackbox colname` | a column's number written as the column's name | up to 8 bytes |
+| `check16` | `blackbox check16` | a 16-bit check of its input | up to 64 bytes |
+| `varint` | `blackbox varint` | a row of integers written in a variable-length form, read | up to 40 bytes |
+| `order` | `blackbox order` | which of two texts goes first, in an order of its own | up to 64 bytes |
+| `pexpr` | `blackbox pexpr` | one expression of rung 5's language parsed: its tree written out as `parse` writes one | up to 300 bytes |
+| `eval` | `blackbox eval` | one expression of rung 5's language computed, as `run` computes one | up to 300 bytes |
+| `fields` | `blackbox fields` | one line of comma-separated fields, read | up to 120 bytes |
+| `wrap` | `blackbox wrap` | a text broken into lines of a width | up to 200 bytes |
 
 Rung 1 is the first eight units; rung 2 the next six and their two fallbacks; rung 3 the next five and their three
 fallbacks (`hive/charter.md`, « The ladder »). Each case of kv and alloc is a whole input: a script of operations
@@ -148,6 +161,8 @@ functions are compiled at a higher optimisation, in a part of the black box of t
 Rung 7 is four small pieces of rung 6's spreadsheet, each a unit of its own that stands alone (a unit of rung 6 may
 build on them once they are accepted: `hive/charter.md`, « The ladder », rule 2), compiled in the main part of the
 black box, as rungs 1 to 3 are.
+Rung 8 is eight units, each standing alone: two pieces of rung 5's language (`pexpr` and `eval`, which `parse` and
+`run` may build on once they are accepted), compiled as rung 5's, and six small tools, compiled in the main part.
 
 The judge draws its cases with `bee/reference/generate.c`. For rung 1's units, that file shows the shape of the
 inputs it tries (their lengths, their bytes, the grammar the parser is tried on), never an answer: the answers are the
