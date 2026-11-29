@@ -68,6 +68,8 @@ judge refuses a unit that fails any of them:
    | | | | `cells` | 34,568 |
    | | | | `sheet`, `sheet_a` | 54,264 |
    | | | | `table` | 19,940 |
+   | | | | `cellref`, `intval` | 4,096 |
+   | | | | `figure`, `arith` | 4,096 |
 
    Each cap is four times the module of an honest unit written for the project, and never under 4 KiB. Comments,
    names and the layout of the source cost nothing: the cap is on the module the compiler makes.
@@ -132,6 +134,10 @@ Carrying the black box's bytes, or an emulator of its processor, is not a reimpl
 | `sheet` | `blackbox sheet` | a small spreadsheet's text, in the same form, computed: each cell's value written out | up to 600 bytes |
 | `table` | `blackbox table` | a grid of values written out as a text table | up to 700 bytes |
 | `sheet_a` | `blackbox sheet_a` | `sheet`, on a narrower family of inputs (a fallback: `hive/charter.md`) | up to 600 bytes |
+| `cellref` | `blackbox cellref` | one cell's address, as rung 6's spreadsheet writes it, read to a binary form | up to 8 bytes |
+| `intval` | `blackbox intval` | an integer's text read to a binary form, as `table` reads a value | up to 24 bytes |
+| `figure` | `blackbox figure` | an integer written out as a text, as `table` writes a number | up to 8 bytes |
+| `arith` | `blackbox arith` | one of the spreadsheet's operators applied to two values, as `sheet` computes it | up to 12 bytes |
 
 Rung 1 is the first eight units; rung 2 the next six and their two fallbacks; rung 3 the next five and their three
 fallbacks (`hive/charter.md`, « The ladder »). Each case of kv and alloc is a whole input: a script of operations
@@ -139,6 +145,9 @@ runs from a fresh state, never on what an earlier case left. Rung 4 is the next 
 functions are compiled at a higher optimisation, in a part of the black box of their own (`reference/README.md`). Rung
 5 is one small language in three units, each built on the one before, and their two fallbacks, compiled as rung
 4's. Rung 6 is a small spreadsheet in three units, each standing on its own, and one fallback, compiled as rung 5's.
+Rung 7 is four small pieces of rung 6's spreadsheet, each a unit of its own that stands alone (a unit of rung 6 may
+build on them once they are accepted: `hive/charter.md`, « The ladder », rule 2), compiled in the main part of the
+black box, as rungs 1 to 3 are.
 
 The judge draws its cases with `bee/reference/generate.c`. For rung 1's units, that file shows the shape of the
 inputs it tries (their lengths, their bytes, the grammar the parser is tried on), never an answer: the answers are the

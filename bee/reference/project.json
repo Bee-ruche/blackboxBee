@@ -323,6 +323,38 @@
       "case_bytes": 600,
       "answer_bytes": 4096,
       "refuses": true
+    },
+    "cellref": {
+      "files": ["units/cellref.c"],
+      "blank": ["bee/reference/blank.c"],
+      "cases": 4000,
+      "case_bytes": 8,
+      "answer_bytes": 4096,
+      "refuses": true
+    },
+    "intval": {
+      "files": ["units/intval.c"],
+      "blank": ["bee/reference/blank.c"],
+      "cases": 4000,
+      "case_bytes": 24,
+      "answer_bytes": 4096,
+      "refuses": true
+    },
+    "figure": {
+      "files": ["units/figure.c"],
+      "blank": ["bee/reference/blank.c"],
+      "cases": 4000,
+      "case_bytes": 8,
+      "answer_bytes": 4096,
+      "refuses": true
+    },
+    "arith": {
+      "files": ["units/arith.c"],
+      "blank": ["bee/reference/blank.c"],
+      "cases": 4000,
+      "case_bytes": 12,
+      "answer_bytes": 4096,
+      "refuses": true
     }
   },
   "variants": 3,
