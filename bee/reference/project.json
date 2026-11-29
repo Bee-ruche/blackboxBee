@@ -291,6 +291,38 @@
       "case_bytes": 600,
       "answer_bytes": 4096,
       "refuses": true
+    },
+    "cells": {
+      "files": ["units/cells.c"],
+      "blank": ["bee/reference/blank.c"],
+      "cases": 4000,
+      "case_bytes": 600,
+      "answer_bytes": 4096,
+      "refuses": true
+    },
+    "sheet": {
+      "files": ["units/sheet.c"],
+      "blank": ["bee/reference/blank.c"],
+      "cases": 4000,
+      "case_bytes": 600,
+      "answer_bytes": 4096,
+      "refuses": true
+    },
+    "table": {
+      "files": ["units/table.c"],
+      "blank": ["bee/reference/blank.c"],
+      "cases": 4000,
+      "case_bytes": 700,
+      "answer_bytes": 4096,
+      "refuses": true
+    },
+    "sheet_a": {
+      "files": ["units/sheet_a.c"],
+      "blank": ["bee/reference/blank.c"],
+      "cases": 4000,
+      "case_bytes": 600,
+      "answer_bytes": 4096,
+      "refuses": true
     }
   },
   "variants": 3,

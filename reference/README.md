@@ -4,8 +4,8 @@
 Bee project, whose source is not published. Each of its functions is « bytes in, bytes out, or a refusal »;
 `units/UNITS.md` names them and says what kind of function each is. It grows by rungs (`hive/charter.md`): rung 2
 added six functions and two fallbacks (`units/UNITS.md`) to rung 1's eight, rung 3 five more and three fallbacks,
-rung 4 four more and two fallbacks, rung 5 three more and two fallbacks; the functions of each rung keep their
-behaviour in the next.
+rung 4 four more and two fallbacks, rung 5 three more and two fallbacks, rung 6 three more and one fallback; the
+functions of each rung keep their behaviour in the next.
 
 **Run it in the project's sandbox only** (`AGENTS.md`): it is project code like any other.
 
@@ -43,8 +43,8 @@ twice in a row, the two builds compared byte for byte:
 | --- | --- |
 | compiler | `cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0` |
 | flags | `-std=gnu11 -O2 -fno-stack-protector -fcf-protection=none -U_FORTIFY_SOURCE -fno-asynchronous-unwind-tables -fno-ident -s -Wl,--build-id=none` |
-| size | 186,432 bytes, stripped, dynamically linked to the C library (symbols of `GLIBC_2.2.5` and `GLIBC_2.34`) |
-| SHA-256 | `d8c9762e2cf1e3bb8eabaa60532bfb0f02aa9fa8e313c4df76ba4f14dd6bcdd7` (rung 5; rung 4's was `7a111af4…`, rung 3's `16adaea2…`, rung 2's `2fe535b0…`, rung 1's `18f082ac…`) |
+| size | 276,544 bytes, stripped, dynamically linked to the C library (symbols of `GLIBC_2.2.5` and `GLIBC_2.34`) |
+| SHA-256 | `3ddaecda938e8e0d719d1821429ab001f49fde764c4526850424e78f4c058d58` (rung 6; rung 5's was `d8c9762e…`, rung 4's `7a111af4…`, rung 3's `16adaea2…`, rung 2's `2fe535b0…`, rung 1's `18f082ac…`) |
 
 From rung 4 on, the functions of each new rung are compiled apart, with the same flags and `-O3 -funroll-loops`, then
 linked with the rest.

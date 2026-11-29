@@ -40,8 +40,9 @@ refuse() { echo "build-unit: units/$unit.c: $1 (units/UNITS.md)" >&2; exit 1; }
 # frame 4,246 bytes. Rung 4 (the honest modules built as above; the black box's own functions are what is compiled
 # at -O3 -funroll-loops: reference/README.md): vm2sum 2,653, tlvcheck 823, fold 746, match 6,235 bytes.
 # Rung 5 (compiled apart the same way): lex 1,896, parse 8,991, run 15,686 bytes.
+# Rung 6 (compiled apart the same way, 29 November 2026): cells 8,642, sheet 13,566, table 4,985 bytes.
 # A fallback has its full unit's cap (lz_a lz's, vm2_a vm2's, kv_a kv's, alloc_a alloc's, frame_a frame's, fold_a
-# fold's, match_a match's, parse_a parse's, run_a run's).
+# fold's, match_a match's, parse_a parse's, run_a run's, sheet_a sheet's).
 case "$unit" in
     sum16) cap=4096 ;;
     scramble) cap=4096 ;;
@@ -78,6 +79,10 @@ case "$unit" in
     run) cap=62744 ;;
     parse_a) cap=35964 ;;
     run_a) cap=62744 ;;
+    cells) cap=34568 ;;
+    sheet) cap=54264 ;;
+    table) cap=19940 ;;
+    sheet_a) cap=54264 ;;
     *) echo "build-unit: the project knows no unit $unit" >&2; exit 1 ;;
 esac
 work=$(mktemp -d)
