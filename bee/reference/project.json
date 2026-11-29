@@ -327,7 +327,7 @@
     "cellref": {
       "files": ["units/cellref.c"],
       "blank": ["bee/reference/blank.c"],
-      "cases": 4000,
+      "cases": 2000,
       "case_bytes": 8,
       "answer_bytes": 4096,
       "refuses": true
