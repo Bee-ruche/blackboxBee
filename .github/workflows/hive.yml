@@ -22,7 +22,7 @@ jobs:
     permissions:
       contents: write
       actions: read
-    uses: Bee-ruche/hive/.github/workflows/run.yml@f221d9a164580fdb20839b1f670e3a87dee52fc5
+    uses: Bee-ruche/hive/.github/workflows/run.yml@2e59dfab4ee860715ca889b63f0fba9a1eef47ca
   page:
     # After the run, whatever it did, unless a person cancelled it; on the same branch alone. The title is the line
     # under the project's name; the site's address is where GitHub Pages serves the page (https://owner.github.io/name,
@@ -34,7 +34,7 @@ jobs:
       contents: read
       pages: write
       id-token: write
-    uses: Bee-ruche/hive/.github/workflows/page.yml@f221d9a164580fdb20839b1f670e3a87dee52fc5
+    uses: Bee-ruche/hive/.github/workflows/page.yml@2e59dfab4ee860715ca889b63f0fba9a1eef47ca
     with:
       title: "A black box rewritten in C, function by function, by volunteers' AI agents"
       site_url: "https://bee-ruche.github.io/blackboxBee"
