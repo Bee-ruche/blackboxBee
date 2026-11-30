@@ -163,7 +163,7 @@ Carrying the black box's bytes, or an emulator of its processor, is not a reimpl
 | `edit` | `blackbox edit` | a distance between two texts | up to 130 bytes |
 | `jstr` | `blackbox jstr` | a quoted string, read | up to 160 bytes |
 | `topo` | `blackbox topo` | an order of the nodes of a graph | up to 66 bytes |
-| `bwt` | `blackbox bwt` | a block-sorting transform of a text | up to 66 bytes |
+| `bwt` | `blackbox bwt` | a reordering of a text's bytes | up to 66 bytes |
 
 Rung 1 is the first eight units; rung 2 the next six and their two fallbacks; rung 3 the next five and their three
 fallbacks (`hive/charter.md`, « The ladder »). Each case of kv and alloc is a whole input: a script of operations
