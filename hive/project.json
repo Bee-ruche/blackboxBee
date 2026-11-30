@@ -20,6 +20,7 @@
   ".gitattributes"
  ],
  "backoff_hours": 0,
+ "deal_hours": 5,
  "trusted": {
   "cut_hours": 24
  },
