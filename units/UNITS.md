@@ -174,9 +174,9 @@ Carrying the black box's bytes, or an emulator of its processor, is not a reimpl
 | `root` | `blackbox root` | the square root of a number | up to 8 bytes |
 | `rekey` | `blackbox rekey` | a text enciphered with a key | up to 120 bytes |
 | `sound` | `blackbox sound` | a code of how a word sounds | up to 32 bytes |
-| `spans` | `blackbox spans` | ranges of numbers joined | up to 64 bytes |
-| `bigsum` | `blackbox bigsum` | a sum or difference of two long numbers | up to 80 bytes |
-| `wide` | `blackbox wide` | a text of 16-bit units, read | up to 128 bytes |
+| `spans` | `blackbox spans` | ranges of numbers, rewritten | up to 64 bytes |
+| `bigsum` | `blackbox bigsum` | arithmetic on two long numbers | up to 80 bytes |
+| `wide` | `blackbox wide` | a text in another encoding, read | up to 128 bytes |
 | `words` | `blackbox words` | the words a text uses most | up to 160 bytes |
 | `codelen` | `blackbox codelen` | the lengths of a code made for a text's bytes | up to 96 bytes |
 | `det` | `blackbox det` | a square table of numbers reduced to one number | up to 50 bytes |
