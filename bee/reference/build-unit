@@ -47,6 +47,8 @@ refuse() { echo "build-unit: units/$unit.c: $1 (units/UNITS.md)" >&2; exit 1; }
 # check16 382, varint 532, order 963, pexpr 4,433, eval 4,548, fields 715, wrap 1,083 bytes.
 # Rung 9 (30 November 2026, all in the main part of the black box): roman 889, check8 523, factor 351, hexline 1,770,
 # unescape 594, rpn 1,101, edit 1,204, jstr 1,313, topo 1,052, bwt 886 bytes.
+# Rung 10 (1 December 2026, all in the main part of the black box): divs 329, root 491, rekey 471, sound 481,
+# spans 677, bigsum 1,389, wide 650, words 1,712, codelen 1,674, det 536 bytes.
 # A fallback has its full unit's cap (lz_a lz's, vm2_a vm2's, kv_a kv's, alloc_a alloc's, frame_a frame's, fold_a
 # fold's, match_a match's, parse_a parse's, run_a run's, sheet_a sheet's).
 case "$unit" in
@@ -111,6 +113,16 @@ case "$unit" in
     jstr) cap=4096 ;;
     topo) cap=4096 ;;
     bwt) cap=4096 ;;
+    divs) cap=4096 ;;
+    root) cap=4096 ;;
+    rekey) cap=4096 ;;
+    sound) cap=4096 ;;
+    spans) cap=4096 ;;
+    bigsum) cap=5556 ;;
+    wide) cap=4096 ;;
+    words) cap=6848 ;;
+    codelen) cap=6696 ;;
+    det) cap=4096 ;;
     *) echo "build-unit: the project knows no unit $unit" >&2; exit 1 ;;
 esac
 work=$(mktemp -d)

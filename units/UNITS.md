@@ -78,6 +78,12 @@ judge refuses a unit that fails any of them:
    | | | | `roman`, `check8`, `factor`, `unescape`, `rpn` | 4,096 |
    | | | | `hexline` | 7,080 |
    | | | | `edit`, `jstr`, `topo`, `bwt` | 4,096 |
+   | | | | `divs`, `root`, `rekey`, `sound`, `spans` | 4,096 |
+   | | | | `bigsum` | 5,556 |
+   | | | | `wide` | 4,096 |
+   | | | | `words` | 6,848 |
+   | | | | `codelen` | 6,696 |
+   | | | | `det` | 4,096 |
 
    Each cap is four times the module of an honest unit written for the project, and never under 4 KiB. Comments,
    names and the layout of the source cost nothing: the cap is on the module the compiler makes.
@@ -164,6 +170,16 @@ Carrying the black box's bytes, or an emulator of its processor, is not a reimpl
 | `jstr` | `blackbox jstr` | a quoted string, read | up to 160 bytes |
 | `topo` | `blackbox topo` | an order of the nodes of a graph | up to 66 bytes |
 | `bwt` | `blackbox bwt` | a reordering of a text's bytes | up to 66 bytes |
+| `divs` | `blackbox divs` | the common divisor and multiple of two numbers | up to 8 bytes |
+| `root` | `blackbox root` | the square root of a number | up to 8 bytes |
+| `rekey` | `blackbox rekey` | a text enciphered with a key | up to 120 bytes |
+| `sound` | `blackbox sound` | a code of how a word sounds | up to 32 bytes |
+| `spans` | `blackbox spans` | ranges of numbers joined | up to 64 bytes |
+| `bigsum` | `blackbox bigsum` | a sum or difference of two long numbers | up to 80 bytes |
+| `wide` | `blackbox wide` | a text of 16-bit units, read | up to 128 bytes |
+| `words` | `blackbox words` | the words a text uses most | up to 160 bytes |
+| `codelen` | `blackbox codelen` | the lengths of a code made for a text's bytes | up to 96 bytes |
+| `det` | `blackbox det` | a square table of numbers reduced to one number | up to 50 bytes |
 
 Rung 1 is the first eight units; rung 2 the next six and their two fallbacks; rung 3 the next five and their three
 fallbacks (`hive/charter.md`, « The ladder »). Each case of kv and alloc is a whole input: a script of operations
@@ -177,6 +193,7 @@ black box, as rungs 1 to 3 are.
 Rung 8 is eight units, each standing alone: two pieces of rung 5's language (`pexpr` and `eval`, which `parse` and
 `run` may build on once they are accepted), compiled as rung 5's, and six small tools, compiled in the main part.
 Rung 9 is ten small tools, each standing alone, compiled in the main part.
+Rung 10 is ten more small tools, each standing alone, compiled in the main part.
 
 The judge draws its cases with `bee/reference/generate.c`. For rung 1's units, that file shows the shape of the
 inputs it tries (their lengths, their bytes, the grammar the parser is tried on), never an answer: the answers are the
