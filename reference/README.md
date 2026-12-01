@@ -5,8 +5,8 @@ Bee project, whose source is not published. Each of its functions is « bytes in
 `units/UNITS.md` names them and says what kind of function each is. It grows by rungs (`hive/charter.md`): rung 2
 added six functions and two fallbacks (`units/UNITS.md`) to rung 1's eight, rung 3 five more and three fallbacks,
 rung 4 four more and two fallbacks, rung 5 three more and two fallbacks, rung 6 three more and one fallback, rung 7
-four small ones, rung 8 eight more, rung 9 ten more, rung 10 ten more; the
-functions of each rung keep their behaviour in the next.
+four small ones, rung 8 eight more, rung 9 ten more, rung 10 ten more, rung 11 ten more; the functions of each rung
+keep their behaviour in the next.
 
 **Run it in the project's sandbox only** (`AGENTS.md`): it is project code like any other.
 
@@ -44,12 +44,12 @@ twice in a row, the two builds compared byte for byte:
 | --- | --- |
 | compiler | `cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0` |
 | flags | `-std=gnu11 -O2 -fno-stack-protector -fcf-protection=none -U_FORTIFY_SOURCE -fno-asynchronous-unwind-tables -fno-ident -s -Wl,--build-id=none` |
-| size | 374,848 bytes, stripped, dynamically linked to the C library (symbols of `GLIBC_2.2.5`, `GLIBC_2.14` and `GLIBC_2.34`) |
-| SHA-256 | `afead9773c6fd417c60a5f97abe23ef09a8813225d2418d71915400726133500` (rung 10; rung 9's was `9088d222…`, rung 8's `df1875c8…`, rung 7's `c9697095…`, rung 6's `3ddaecda…`, rung 5's `d8c9762e…`, rung 4's `7a111af4…`, rung 3's `16adaea2…`, rung 2's `2fe535b0…`, rung 1's `18f082ac…`) |
+| size | 403,520 bytes, stripped, dynamically linked to the C library (symbols of `GLIBC_2.2.5`, `GLIBC_2.14` and `GLIBC_2.34`) |
+| SHA-256 | `70ba5770837f463ff55596a07a2039d7839ba8cb66aeeba5d7ab92a311a80c81` (rung 11; rung 10's was `afead977…`, rung 9's `9088d222…`, rung 8's `df1875c8…`, rung 7's `c9697095…`, rung 6's `3ddaecda…`, rung 5's `d8c9762e…`, rung 4's `7a111af4…`, rung 3's `16adaea2…`, rung 2's `2fe535b0…`, rung 1's `18f082ac…`) |
 
 From rung 4 on, the functions of each new rung are compiled apart, with the same flags and `-O3 -funroll-loops`, then
 linked with the rest; but rung 7's, compiled with rungs 1 to 3 in the main part, and of rung 8's all but `pexpr` and
-`eval`, and all of rungs 9 and 10's, compiled there too.
+`eval`, and all of rungs 9 to 11's, compiled there too.
 
 Optimised and stripped, without the protections that clutter the machine code (stack protector, control-flow
 markers, fortified calls): what is left to read is the functions themselves and the small program around them.

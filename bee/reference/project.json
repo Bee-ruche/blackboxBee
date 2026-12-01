@@ -579,6 +579,86 @@
       "case_bytes": 50,
       "answer_bytes": 4096,
       "refuses": true
+    },
+    "gray": {
+      "files": ["units/gray.c"],
+      "blank": ["bee/reference/blank.c"],
+      "cases": 4000,
+      "case_bytes": 5,
+      "answer_bytes": 4096,
+      "refuses": true
+    },
+    "tally": {
+      "files": ["units/tally.c"],
+      "blank": ["bee/reference/blank.c"],
+      "cases": 4000,
+      "case_bytes": 32,
+      "answer_bytes": 4096,
+      "refuses": true
+    },
+    "sixes": {
+      "files": ["units/sixes.c"],
+      "blank": ["bee/reference/blank.c"],
+      "cases": 4000,
+      "case_bytes": 120,
+      "answer_bytes": 4096,
+      "refuses": true
+    },
+    "stamp": {
+      "files": ["units/stamp.c"],
+      "blank": ["bee/reference/blank.c"],
+      "cases": 4000,
+      "case_bytes": 8,
+      "answer_bytes": 4096,
+      "refuses": true
+    },
+    "grid": {
+      "files": ["units/grid.c"],
+      "blank": ["bee/reference/blank.c"],
+      "cases": 4000,
+      "case_bytes": 260,
+      "answer_bytes": 4096,
+      "refuses": true
+    },
+    "lines": {
+      "files": ["units/lines.c"],
+      "blank": ["bee/reference/blank.c"],
+      "cases": 4000,
+      "case_bytes": 200,
+      "answer_bytes": 4096,
+      "refuses": true
+    },
+    "quot": {
+      "files": ["units/quot.c"],
+      "blank": ["bee/reference/blank.c"],
+      "cases": 4000,
+      "case_bytes": 92,
+      "answer_bytes": 4096,
+      "refuses": true
+    },
+    "route": {
+      "files": ["units/route.c"],
+      "blank": ["bee/reference/blank.c"],
+      "cases": 4000,
+      "case_bytes": 122,
+      "answer_bytes": 4096,
+      "refuses": true
+    },
+    "seek": {
+      "files": ["units/seek.c"],
+      "blank": ["bee/reference/blank.c"],
+      "cases": 4000,
+      "case_bytes": 160,
+      "answer_bytes": 4096,
+      "refuses": true
+    },
+    "grow": {
+      "files": ["units/grow.c"],
+      "blank": ["bee/reference/blank.c"],
+      "cases": 4000,
+      "case_bytes": 400,
+      "answer_bytes": 4096,
+      "refuses": true
     }
   },
   "variants": 3,

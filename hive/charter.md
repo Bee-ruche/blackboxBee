@@ -60,7 +60,9 @@ for word:
 - rung 9, ten small tools, each with its task in `hive/backlog.jsonl`, none waiting for another: `roman`, `check8`,
   `factor`, `hexline`, `unescape`, `rpn`, `edit`, `jstr`, `topo`, `bwt`;
 - rung 10, ten more small tools, each with its task in `hive/backlog.jsonl`, none waiting for another: `divs`,
-  `root`, `rekey`, `sound`, `spans`, `bigsum`, `wide`, `words`, `codelen`, `det`.
+  `root`, `rekey`, `sound`, `spans`, `bigsum`, `wide`, `words`, `codelen`, `det`;
+- rung 11, ten tools of every size, larger on the whole, each with its task in `hive/backlog.jsonl`, none waiting for
+  another: `gray`, `tally`, `sixes`, `stamp`, `grid`, `lines`, `quot`, `route`, `seek`, `grow`.
 
 The judge also checks `match` (rung 4) and its fallback `match_a`, which are **staged**: no task names them, and the
 cutter writes none, until the project's maintainer adds `match` to the list above (no stall of `match` can arise
@@ -84,8 +86,8 @@ pieces of rung 6 for workers new to the project, rung 8, pieces of rung 5 and sm
 10, small tools of every size), added by the project's maintainer in one commit (a new binary, the manifest's entries, a
 stub file per unit, `units/UNITS.md`, this charter and the backlog). The cutter never adds a rung. A rung's ids go by
 hundreds: from rung 2 on, rung N's tasks are `blackbox-0N01` to `-0N49` (N on two digits: `blackbox-0201`,
-`blackbox-0301`, and rung 10's `blackbox-1001`; rung 1's are `blackbox-0001` to `-0008`), a task cut again taking the
-next free one; its fallbacks have fixed ids from `-0N51`:
+`blackbox-0301`, rung 10's `blackbox-1001` and rung 11's `blackbox-1101`; rung 1's are `blackbox-0001` to `-0008`), a
+task cut again taking the next free one; its fallbacks have fixed ids from `-0N51`:
 
 | Rung | Fallback (for) and its fixed id |
 | --- | --- |

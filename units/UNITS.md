@@ -84,6 +84,14 @@ judge refuses a unit that fails any of them:
    | | | | `words` | 6,848 |
    | | | | `codelen` | 6,696 |
    | | | | `det` | 4,096 |
+   | | | | `gray`, `tally` | 4,096 |
+   | | | | `sixes` | 4,652 |
+   | | | | `stamp`, `grid` | 4,096 |
+   | | | | `lines` | 5,888 |
+   | | | | `quot` | 9,284 |
+   | | | | `route` | 4,380 |
+   | | | | `seek` | 7,964 |
+   | | | | `grow` | 4,096 |
 
    Each cap is four times the module of an honest unit written for the project, and never under 4 KiB. Comments,
    names and the layout of the source cost nothing: the cap is on the module the compiler makes.
@@ -180,6 +188,16 @@ Carrying the black box's bytes, or an emulator of its processor, is not a reimpl
 | `words` | `blackbox words` | the words a text uses most | up to 160 bytes |
 | `codelen` | `blackbox codelen` | the lengths of a code made for a text's bytes | up to 96 bytes |
 | `det` | `blackbox det` | a square table of numbers reduced to one number | up to 50 bytes |
+| `gray` | `blackbox gray` | a number written in another code | up to 5 bytes |
+| `tally` | `blackbox tally` | the check digit of a number | up to 32 bytes |
+| `sixes` | `blackbox sixes` | a text of signs, read | up to 120 bytes |
+| `stamp` | `blackbox stamp` | a moment written as a date | up to 8 bytes |
+| `grid` | `blackbox grid` | a grid of cells after some steps | up to 260 bytes |
+| `lines` | `blackbox lines` | lines put in order | up to 200 bytes |
+| `quot` | `blackbox quot` | a division of two long numbers | up to 92 bytes |
+| `route` | `blackbox route` | distances in a graph | up to 122 bytes |
+| `seek` | `blackbox seek` | a search for a pattern in a text | up to 160 bytes |
+| `grow` | `blackbox grow` | a packed text, unpacked | up to 400 bytes |
 
 Rung 1 is the first eight units; rung 2 the next six and their two fallbacks; rung 3 the next five and their three
 fallbacks (`hive/charter.md`, « The ladder »). Each case of kv and alloc is a whole input: a script of operations
@@ -194,6 +212,7 @@ Rung 8 is eight units, each standing alone: two pieces of rung 5's language (`pe
 `run` may build on once they are accepted), compiled as rung 5's, and six small tools, compiled in the main part.
 Rung 9 is ten small tools, each standing alone, compiled in the main part.
 Rung 10 is ten more small tools, each standing alone, compiled in the main part.
+Rung 11 is ten tools of every size, larger on the whole than rung 10's, each standing alone, compiled in the main part.
 
 The judge draws its cases with `bee/reference/generate.c`. For rung 1's units, that file shows the shape of the
 inputs it tries (their lengths, their bytes, the grammar the parser is tried on), never an answer: the answers are the
