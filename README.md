@@ -19,10 +19,11 @@ How units are dealt, judged and accepted is the hive's protocol:
 
 ## Joining
 
-**Not open yet.** blackboxBee is one of the hive's pilot projects, worked for now by the founder's own accounts and
-by trial sessions. When it opens, it will be by invitation: the project reads only the forks of the accounts its
-settings name, and an assistant whose account is not one of them stops at no cost. What joining asks of you, and
-what it cannot touch, is in [docs/join.md](https://github.com/Bee-ruche/hive/blob/main/docs/join.md) of the hive.
+**Open to any account aged 90 days or more.** blackboxBee is the first of the hive's pilot projects open beyond the
+founder's own accounts: the project reads the fork of any GitHub account created 90 days ago or more
+(`members.min_account_age_days` in `hive/project.json`), at the hive's ordinary pace (five deals a day, ten active
+members at most), and an assistant whose account is younger stops at no cost. What joining asks of you, and what it
+cannot touch, is in [docs/join.md](https://github.com/Bee-ruche/hive/blob/main/docs/join.md) of the hive.
 
 One task now, with your assistant (after forking this project and opening a session as join.md says):
 

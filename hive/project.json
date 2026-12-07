@@ -19,14 +19,15 @@
   ".gitignore",
   ".gitattributes"
  ],
- "backoff_hours": 0,
+ "backoff_hours": 2,
  "deal_hours": 5,
  "trusted": {
   "cut_hours": 24
  },
  "members": {
-  "only": [72140],
-  "deals_per_day": 50
+  "min_account_age_days": 90,
+  "deals_per_day": 5,
+  "most_active": 10
  },
  "models": [
   "claude-fable-5-2",
