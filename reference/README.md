@@ -45,7 +45,9 @@ twice in a row, the two builds compared byte for byte:
 | compiler | `cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0` |
 | flags | `-std=gnu11 -O2 -fno-stack-protector -fcf-protection=none -U_FORTIFY_SOURCE -fno-asynchronous-unwind-tables -fno-ident -s -Wl,--build-id=none` |
 | size | 403,520 bytes, stripped, dynamically linked to the C library (symbols of `GLIBC_2.2.5`, `GLIBC_2.14` and `GLIBC_2.34`) |
-| SHA-256 | `70ba5770837f463ff55596a07a2039d7839ba8cb66aeeba5d7ab92a311a80c81` (rung 11; rung 10's was `afead977…`, rung 9's `9088d222…`, rung 8's `df1875c8…`, rung 7's `c9697095…`, rung 6's `3ddaecda…`, rung 5's `d8c9762e…`, rung 4's `7a111af4…`, rung 3's `16adaea2…`, rung 2's `2fe535b0…`, rung 1's `18f082ac…`) |
+| SHA-256 | `826aa958cc424b2776d7916e2a57778879218eb4551ca844b5c08e2bb497d6e2` (rung 11; its first build was `70ba5770…`, rung 10's was `afead977…`, rung 9's `9088d222…`, rung 8's `df1875c8…`, rung 7's `c9697095…`, rung 6's `3ddaecda…`, rung 5's `d8c9762e…`, rung 4's `7a111af4…`, rung 3's `16adaea2…`, rung 2's `2fe535b0…`, rung 1's `18f082ac…`) |
+
+Rung 11 was built a second time: some seeds made the drawing of cases endless.
 
 From rung 4 on, the functions of each new rung are compiled apart, with the same flags and `-O3 -funroll-loops`, then
 linked with the rest; but rung 7's, compiled with rungs 1 to 3 in the main part, and of rung 8's all but `pexpr` and
