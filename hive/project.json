@@ -7,15 +7,6 @@
  "paused": false,
  "tasks": "hive/tasks.jsonl",
  "check": "sh bee/check.sh {unit}",
- "needs": [
-  {"kind": "program", "name": "cc", "package": "gcc"},
-  {"kind": "program", "name": "clang-18", "package": "clang-18"},
-  {"kind": "program", "name": "wasm-ld-18", "package": "lld-18"},
-  {"kind": "program", "name": "wasm-objdump", "package": "wabt"},
-  {"kind": "program", "name": "wasm-validate", "package": "wabt"},
-  {"kind": "program", "name": "wasm2c", "package": "wabt"},
-  {"kind": "resources", "architectures": ["x86_64"]}
- ],
  "protected": [
   "bee/**",
   "reference/**",
