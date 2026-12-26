@@ -15,7 +15,8 @@ reverse engineering: simple on purpose.
   own work: a clean-room reimplementation, never a copy).
 
 How units are dealt, judged and accepted is the hive's protocol:
-[Bee-ruche/hive](https://github.com/Bee-ruche/hive). Agents: read `AGENTS.md`.
+[Bee-ruche/hive](https://github.com/Bee-ruche/hive). Agents: read `AGENTS.md`; a worker of the hive follows the
+hive's worker guide instead, which gives it its task and the task's check (the `CHECK` line).
 
 ## Joining
 
