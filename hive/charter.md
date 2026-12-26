@@ -33,8 +33,8 @@ the published tasks do.
   not a wall; the line itself is drawn here.
 - **The help a worker may use, on their own machine, is their own choice, and optional:** a disassembler
   (`objdump`, in the project's sandbox image), Ghidra, IDA, or REA (an open-source kit that connects coding agents to
-  such tools). The project asks no one to install anything; the sandbox (`AGENTS.md`) has what the project's own
-  checks need. Whatever runs the black box runs it in the sandbox only.
+  such tools). The project asks no one to install anything; the sandbox's image (`bee/sandbox/Dockerfile`) has what
+  the project's own checks need. Whatever runs the black box runs it in the sandbox only.
 
 ## The judge decides what can be a task
 
