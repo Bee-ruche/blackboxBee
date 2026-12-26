@@ -3,7 +3,8 @@
 A unit is one C file, `units/<unit>.c`, that does exactly what one function of the black box,
 `reference/blackbox`, does: for every input, the same answer byte for byte, or the same refusal. The black box is
 the specification, and it is the only one: nothing here says how a function works, only what kind of function it is.
-Find out from the binary itself, by running it in the sandbox and by reading its machine code (`AGENTS.md`).
+Find out from the binary itself, by running it in the sandbox and by reading its machine code (« Running the black
+box », below).
 
 ## What a unit's file is
 
@@ -223,12 +224,15 @@ when it runs (in the sandbox only, like the black box itself), and its machine c
 
 ## Running the black box
 
-In the sandbox only (`AGENTS.md`):
+In the sandbox only, from the root of the clone. A worker of the hive gives each command to the sandbox as the hive's
+worker guide says, the way it runs its task's `CHECK` line (`bee/sandbox/sans-docker.sh sh bee/check.sh <unit>`);
+anyone else finds the sandbox's two forms in `AGENTS.md`:
 
 ```sh
 printf 'hello' | reference/blackbox sum16 - | od -An -tx1    # one input on stdin; the answer on stdout, exit 0
 printf '' | reference/blackbox sum16 -; echo "exit $?"       # a refusal: nothing on stdout, exit 1
 reference/blackbox                                             # the list of functions
+objdump -d -M intel reference/blackbox                         # its machine code
 ```
 
 `reference/blackbox <function> CASES ANSWERS` answers a whole file of cases at once, in the judge's framing
