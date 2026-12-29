@@ -24,6 +24,10 @@ for build in 1 2 3; do
     mkdir "$work/unit$build"
     od -An -N32 -tx1 /dev/urandom | tr -d ' \n' | BEE_SRC="$PWD" BEE_OUT="$work/unit$build" sh bee/reference/build-unit "$unit"
     timeout 60 "$work/unit$build/driver" "$work/cases$build" "$work/answers$build" || { echo "check: the driver of $unit failed (build $build, seed $seed)" >&2; exit 1; }
-    cmp "$work/expected$build" "$work/answers$build" || { echo "check: $unit does not answer as the reference (build $build, seed $seed)" >&2; exit 1; }
+    cmp -s "$work/expected$build" "$work/answers$build" || {
+        echo "check: $unit does not answer as the reference (build $build, seed $seed); the first case that differs:" >&2
+        "$work/reference/generate" --first-difference "$work/cases$build" "$work/expected$build" "$work/answers$build" >&2 || true
+        exit 1; }
+    rm -f "$work/cases$build" "$work/expected$build" "$work/answers$build"  # (the sandbox's /tmp holds one build's files, not three)
 done
 echo "check: $unit answers as the reference on $count cases, drawn anew for each of three builds"
