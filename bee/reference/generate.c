@@ -474,17 +474,21 @@ static uint8_t *whole(const char *path, size_t *size)
     return data;
 }
 
-static void show(const char *what, const uint8_t *at, size_t size)
+/* `size` bytes at `at`, in hexadecimal: `most` of them at most, from byte `from` on. */
+static void show(const char *what, const uint8_t *at, size_t size, size_t from, size_t most)
 {
     size_t i;
-    printf("%s, %zu byte%s:", what, size, size == 1 ? "" : "s");
-    for (i = 0; i < size && i < 256; i++)
+    printf("%s, %zu byte%s", what, size, size == 1 ? "" : "s");
+    if (from)
+        printf(", from byte %zu", from);
+    putchar(':');
+    for (i = from; i < size && i - from < most; i++)
         printf(" %02x", at[i]);
-    puts(size > 256 ? " ..." : "");
+    puts(i < size ? " ..." : "");
 }
 
 /* One answer of a file of answers (<u32 index><u8 status><u32 length><bytes>), or that the file ends before it. */
-static void show_answer(const char *who, const uint8_t *file, size_t size, size_t at)
+static void show_answer(const char *who, const uint8_t *file, size_t size, size_t at, size_t from)
 {
     size_t length;
     if (size < at || size - at < 9) {
@@ -495,10 +499,11 @@ static void show_answer(const char *who, const uint8_t *file, size_t size, size_
     if (length > size - at - 9)
         length = size - at - 9;
     printf("%s: status %u (%s)\n", who, file[at + 4], file[at + 4] ? "refused" : "answered");
-    show("  its answer", file + at + 9, length);
+    show("  its answer", file + at + 9, length, from, 256);
 }
 
-/* The first case whose two answers differ: the case, what the black box answers, what the unit answers. */
+/* The first case whose two answers differ: the case whole, what the black box answers and what the unit answers, each
+ * from a little before their first byte that differs. */
 static int first_difference(const char *cases, const char *expected, const char *answers)
 {
     size_t nc, ne, na, c = 0, at = 0;
@@ -514,16 +519,20 @@ static int first_difference(const char *cases, const char *expected, const char 
             break;
         length = 9 + (size_t)get32(E + at + 5);
         if (na - at < length || memcmp(E + at, A + at, length) != 0) {  /* (equal so far: the same offset in both) */
-            printf("case %u of the file\n", index);
-            show("the input", C + c + 4, size);
-            show_answer("the black box", E, ne, at);
-            show_answer("the unit", A, na, at);
+            size_t same = 9, from;
+            while (same < length && same < na - at && E[at + same] == A[at + same])
+                same++;
+            from = same - 9 > 64 ? same - 9 - 64 : 0;
+            printf("case %u of the file; the answers differ from their byte %zu on\n", index, same - 9);
+            show("the input", C + c + 4, size, 0, size);
+            show_answer("the black box", E, ne, at, from);
+            show_answer("the unit", A, na, at, from);
             return 0;
         }
         c += 4 + size;
         at += length;
     }
-    puts("the answers to every case are the same: the unit wrote more after them");
+    puts("the answers to every case read are the same: one of the files is cut short, or holds more after them");
     return 0;
 }
 
