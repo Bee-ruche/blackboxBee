@@ -29,6 +29,14 @@
   "deals_per_day": 5,
   "most_active": 10
  },
+ "needs": [
+  {"kind": "program", "name": "gcc", "package": "gcc"},
+  {"kind": "program", "name": "clang-18", "package": "clang-18"},
+  {"kind": "program", "name": "wasm-ld-18", "package": "lld-18"},
+  {"kind": "program", "name": "wasm-objdump", "package": "wabt", "version": "1.0.34"},
+  {"kind": "program", "name": "wasm-validate", "package": "wabt", "version": "1.0.34"},
+  {"kind": "program", "name": "wasm2c", "package": "wabt", "version": "1.0.34"}
+ ],
  "models": [
   "claude-fable-5-2",
   "claude-opus-5-5",
